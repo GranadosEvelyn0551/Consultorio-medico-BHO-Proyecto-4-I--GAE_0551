@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <title>Alta y Control de Doctores - Consultorio BHO</title>
+ <meta charset="utf-8">
+
+<style>
+*{
+ box-sizing:border-box;
+}
+
+body{
+ font-family:Arial, Helvetica, sans-serif;
+ background-color:#eaf4f4;
+ margin:0;
+}
+
+header{
+ background-color:#5dade2;
+ padding:30px;
+ position:relative;
+ text-align:center;
+}
+
+.logo{
+ width:100px;
+ height:100px;
+ position:absolute;
+ left:30px;
+ top:15px;
+}
+
+h1{
+ color:white;
+}
+
+nav{
+ float:left;
+ width:15%;
+ background:#2874a6;
+ padding:20px;
+ min-height:100vh;
+}
+
+nav ul{
+ list-style-type:none;
+ padding:0;
+}
+
+nav ul li{
+ padding:10px;
+}
+
+nav ul li a{
+ color:white;
+ text-decoration:none;
+}
+
+nav ul li a:hover{
+ color:#aed6f1;
+}
+
+article{
+ float:left;
+ width:85%;
+ padding:30px;
+}
+
+.formulario{
+ background-color:white;
+ padding:30px;
+ border-radius:10px;
+ width:100%;
+ box-shadow:0 0 10px rgba(0,0,0,0.1);
+ margin-bottom:40px;
+}
+
+label{
+ display:block;
+ margin-top:15px;
+ font-weight:bold;
+ color:#2874a6;
+}
+
+input, textarea, select{
+ width:100%;
+ padding:10px;
+ margin-top:5px;
+ border:1px solid #ccc;
+ border-radius:5px;
+}
+
+button[type="submit"]{
+ margin-top:20px;
+ background-color:#2874a6;
+ color:white;
+ border:none;
+ padding:12px;
+ width:100%;
+ border-radius:5px;
+ font-size:16px;
+ cursor:pointer;
+}
+
+button[type="submit"]:hover{
+ background-color:#1f618d;
+}
+
+.contenedor-tabla {
+ background-color: white;
+ padding: 20px;
+ border-radius: 10px;
+ width: 100%;
+ box-shadow: 0 0 10px rgba(0,0,0,0.1);
+ overflow-x: auto;
+}
+
+h2.titulo-tabla {
+ color: #2874a6;
+ margin-top: 0;
+ border-bottom: 2px solid #5dade2;
+ padding-bottom: 10px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ background-color:white;
+ margin-top: 15px;
+}
+
+th{
+ background-color:#2874a6;
+ color:white;
+ padding:10px;
+ font-size: 13px;
+}
+
+td{
+ border:1px solid #ccc;
+ padding:10px;
+ font-size: 12px;
+}
+
+tr:hover{
+ background-color:#d6eaf8;
+}
+
+.btn-eliminar {
+ background-color: #e74c3c;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 4px;
+ cursor: pointer;
+ font-weight: bold;
+ margin-bottom: 3px;
+ width: 100%;
+}
+
+.btn-eliminar:hover {
+ background-color: #c0392b;
+}
+
+.btn-editar {
+ background-color: #f39c12;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 4px;
+ cursor: pointer;
+ font-weight: bold;
+ margin-bottom: 3px;
+ width: 100%;
+}
+
+.btn-editar:hover {
+ background-color: #d35400;
+}
+
+.btn-guardar {
+ background-color: #2cc373;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 4px;
+ cursor: pointer;
+ font-weight: bold;
+ margin-bottom: 3px;
+ width: 100%;
+}
+
+.btn-guardar:hover {
+ background-color: #27ae60;
+}
+
+.input-edicion {
+ width: 100%;
+ padding: 4px;
+ font-size: 12px;
+ margin: 0;
+}
+
+footer{
+ background-color:#5dade2;
+ color:white;
+ text-align:center;
+ padding:15px;
+ clear:both;
+ margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+ <header>
+  <img src="BHO.png" class="logo">
+  <h1>Alta de Doctores</h1>
+ </header>
+
+<section>
+ <nav>
+  <ul>
+   <li><a href="index.html">Inicio</a></li>
+  </ul>
+ </nav>
+
+<article>
+ <div class="formulario">
+  <form onsubmit="agregarDoctor(event)">
+
+  <label>Nombre completo:</label>
+  <input type="text" id="nombre" placeholder="Ej: Dr. Armando Casas Rico" required>
+
+  <label>Edad:</label>
+  <input type="number" id="edad" placeholder="Ej: 38" required>
+
+  <label>Sexo:</label>
+  <select id="sexo" required>
+   <option value="">Seleccione</option>
+   <option>Masculino</option>
+   <option>Femenino</option>
+  </select>
+
+  <label>Fecha de nacimiento:</label>
+  <input type="date" id="fecha_nacimiento" required>
+
+  <label>Cedula profesional:</label>
+  <input type="text" id="cedula" placeholder="Ej: 8234567" required>
+
+  <label>Especialidad:</label>
+  <input type="text" id="especialidad" placeholder="Ej: Medicina General" required>
+
+  <label>Sub especialidad:</label>
+  <input type="text" id="sub_especialidad" placeholder="Ej: Nutricion Clinica">
+
+  <label>RFC:</label>
+  <input type="text" id="rfc" placeholder="Ej: CARA850512H89" required>
+
+  <label>Telefono personal:</label>
+  <input type="tel" id="telefono_personal" placeholder="Ej: (656)111-2233" required>
+
+  <label>Telefono consultorio:</label>
+  <input type="tel" id="telefono_consultorio" placeholder="Ej: (656)600-1000" required>
+
+  <label>Correo electronico:</label>
+  <input type="email" id="correo" placeholder="Ej: doctor@consultorio.com" required>
+
+  <label>Horario Lunes a Viernes:</label>
+  <input type="text" id="horario_lv" placeholder="Ej: 08:00 - 14:00">
+
+  <label>Horario Sabado y Domingo:</label>
+  <input type="text" id="horario_sd" placeholder="Ej: Descanso">
+
+ <button type="submit"> Guardar Doctor </button>
+
+ </form>
+</div>
+
+<div class="contenedor-tabla">
+ <h2 class="titulo-tabla">Visualizacion y Control de Doctores</h2>
+ <table>
+  <thead>
+   <tr>
+    <th>Nombre</th>
+    <th>Edad</th>
+    <th>Sexo</th>
+    <th>F. Nacimiento</th>
+    <th>Cedula</th>
+    <th>Especialidad</th>
+    <th>Sub especialidad</th>
+    <th>RFC</th>
+    <th>Tel. Personal</th>
+    <th>Tel. Consultorio</th>
+    <th>Correo</th>
+    <th>Horario L-V</th>
+    <th>Horario S-D</th>
+    <th>Acciones</th>
+   </tr>
+  </thead>
+
+  <tbody id="nuevosDoctoresTabla"></tbody>
+ </table>
+</div>
+</article>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", cargarDoctores);
+
+let listaDoctoresGlobal = [];
+
+async function cargarDoctores() {
+ try {
+  const respuesta = await fetch('/doctores');
+  const doctores = await respuesta.json();
+  listaDoctoresGlobal = doctores; 
+  
+  const tablaNuevos = document.getElementById("nuevosDoctoresTabla");
+  tablaNuevos.innerHTML = ""; 
+
+  if(!doctores || doctores.length === 0) {
+   tablaNuevos.innerHTML = `<tr><td colspan="14" style="text-align:center;">No hay doctores registrados en MongoDB.</td></tr>`;
+   return;
+  }
+
+  doctores.forEach(doctor => {
+   const fila = document.createElement("tr");
+   fila.id = `fila-${doctor._id}`;
+   
+   // Formateamos la fecha de nacimiento de forma segura por si viene vacia
+   const fechaFormateada = doctor.fecha_nacimiento ? doctor.fecha_nacimiento.substring(0, 10) : "No registrada";
+
+   fila.innerHTML = `
+    <td>${doctor.nombre || ''}</td>
+    <td>${doctor.edad || ''}</td>
+    <td>${doctor.sexo || ''}</td>
+    <td>${fechaFormateada}</td>
+    <td>${doctor.cedula || ''}</td>
+    <td>${doctor.especialidad || ''}</td>
+    <td>${doctor.sub_especialidad || 'Ninguna'}</td>
+    <td>${doctor.rfc || ''}</td>
+    <td>${doctor.telefono_personal || ''}</td>
+    <td>${doctor.telefono_consultorio || ''}</td>
+    <td>${doctor.correo || ''}</td>
+    <td>${doctor.horario_lv || 'No asignado'}</td>
+    <td>${doctor.horario_sd || 'No asignado'}</td>
+    <td>
+     <button class="btn-editar" onclick="activarEdicion('${doctor._id}')">Editar</button>
+     <button class="btn-eliminar" onclick="eliminarDoctor('${doctor._id}')">Eliminar</button>
+    </td>
+   </tr>`;
+   tablaNuevos.appendChild(fila);
+  });
+ } catch (error) {
+  console.error("Error al cargar doctores:", error);
+  document.getElementById("nuevosDoctoresTabla").innerHTML = `<tr><td colspan="14" style="text-align:center; color:red;">Error al cargar datos del servidor.</td></tr>`;
+ }
+}
+
+async function agregarDoctor(event){
+    event.preventDefault();
+    
+    const datosDoctor = {
+        nombre: document.getElementById("nombre").value,
+        edad: document.getElementById("edad").value,
+        sexo: document.getElementById("sexo").value,
+        fecha_nacimiento: document.getElementById("fecha_nacimiento").value,
+        cedula: document.getElementById("cedula").value,
+        especialidad: document.getElementById("especialidad").value,
+        sub_especialidad: document.getElementById("sub_especialidad").value || "Ninguna",
+        rfc: document.getElementById("rfc").value,
+        telefono_personal: document.getElementById("telefono_personal").value,
+        telefono_consultorio: document.getElementById("telefono_consultorio").value,
+        correo: document.getElementById("correo").value,
+        horario_lv: document.getElementById("horario_lv").value || "No asignado",
+        horario_sd: document.getElementById("horario_sd").value || "No asignado"
+    };
+    
+    try {
+        const respuesta = await fetch('/doctores', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datosDoctor)
+        });
+        
+        const resultado = await respuesta.json();
+        
+        if (respuesta.ok){
+            alert("Perfecto! Doctor guardado correctamente");
+            document.querySelector("form").reset(); 
+            cargarDoctores();
+        } else {
+            alert("Error al guardar en el servidor: " + resultado.error);
+        }
+    } catch (error) {
+        console.error("Error en la peticion:", error);
+        alert("No se pudo conectar con el servidor backend. Esta encendido?");
+    }
+}
+
+function activarEdicion(id) {
+ const doctor = listaDoctoresGlobal.find(d => d._id === id);
+ const fila = document.getElementById(`fila-${id}`);
+
+ if (!doctor) return;
+ 
+ const fechaFormateada = doctor.fecha_nacimiento ? doctor.fecha_nacimiento.substring(0, 10) : "";
+
+ fila.innerHTML = `
+  <td><input type="text" class="input-edicion" id="edit-nombre-${id}" value="${doctor.nombre || ''}"></td>
+  <td><input type="number" class="input-edicion" id="edit-edad-${id}" value="${doctor.edad || ''}"></td>
+  <td>
+   <select class="input-edicion" id="edit-sexo-${id}">
+    <option ${doctor.sexo=='Masculino'?'selected':''}>Masculino</option>
+    <option ${doctor.sexo=='Femenino'?'selected':''}>Femenino</option>
+   </select>
+  </td>
+  <td><input type="date" class="input-edicion" id="edit-fecha-${id}" value="${fechaFormateada}"></td>
+  <td><input type="text" class="input-edicion" id="edit-cedula-${id}" value="${doctor.cedula || ''}"></td>
+  <td><input type="text" class="input-edicion" id="edit-especialidad-${id}" value="${doctor.especialidad || ''}"></td>
+  <td><input type="text" class="input-edicion" id="edit-sub-${id}" value="${doctor.sub_especialidad || ''}"></td>
+  <td><input type="text" class="input-edicion" id="edit-rfc-${id}" value="${doctor.rfc || ''}"></td>
+  <td><input type="text" class="input-edicion" id="edit-telpersonal-${id}" value="${doctor.telefono_personal || ''}"></td>
+  <td><input type="text" class="input-edicion" id="edit-telconsultorio-${id}" value="${doctor.telefono_consultorio || ''}"></td>
+  <td><input type="email" class="input-edicion" id="edit-correo-${id}" value="${doctor.correo || ''}"></td>
+  <td><input type="text" class="input-edicion" id="edit-hlv-${id}" value="${doctor.horario_lv || ''}"></td>
+  <td><input type="text" class="input-edicion" id="edit-hsd-${id}" value="${doctor.horario_sd || ''}"></td>
+  <td>
+   <button class="btn-guardar" onclick="guardarCambiosDoctor('${id}')">Guardar</button>
+   <button class="btn-eliminar" onclick="cargarDoctores()">Cancelar</button>
+  </td>
+ `;
+}
+
+async function guardarCambiosDoctor(id) {
+ const datosActualizados = {
+  nombre: document.getElementById(`edit-nombre-${id}`).value,
+  edad: document.getElementById(`edit-edad-${id}`).value,
+  sexo: document.getElementById(`edit-sexo-${id}`).value,
+  fecha_nacimiento: document.getElementById(`edit-fecha-${id}`).value,
+  cedula: document.getElementById(`edit-cedula-${id}`).value,
+  especialidad: document.getElementById(`edit-especialidad-${id}`).value,
+  sub_especialidad: document.getElementById(`edit-sub-${id}`).value || "Ninguna",
+  rfc: document.getElementById(`edit-rfc-${id}`).value,
+  telefono_personal: document.getElementById(`edit-telpersonal-${id}`).value,
+  telefono_consultorio: document.getElementById(`edit-telconsultorio-${id}`).value,
+  correo: document.getElementById(`edit-correo-${id}`).value,
+  horario_lv: document.getElementById(`edit-hlv-${id}`).value || "No asignado",
+  horario_sd: document.getElementById(`edit-hsd-${id}`).value || "No asignado"
+ };
+
+ try {
+  const respuesta = await fetch(`/doctores/${id}`, {
+   method: 'PUT',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify(datosActualizados)
+  });
+
+  const resultado = await respuesta.json();
+
+  if (respuesta.ok) {
+   alert("Doctor actualizado con exito");
+   cargarDoctores(); 
+  } else {
+   alert("Error al actualizar: " + resultado.error);
+  }
+ } catch (error) {
+  console.error("Error al actualizar el doctor:", error);
+  alert("Hubo un fallo en la conexion con el servidor.");
+ }
+}
+
+async function eliminarDoctor(id) {
+ if (confirm("Esta seguro de que desea eliminar este doctor de MongoDB definitivamente?")) {
+  try {
+   const respuesta = await fetch(`/doctores/${id}`, {
+    method: 'DELETE'
+   });
+   
+   if (respuesta.ok) {
+    alert("Doctor eliminado con exito");
+    cargarDoctores(); 
+   } else {
+    alert("Error al eliminar");
+   }
+  } catch (error) {
+   console.error("Error al eliminar doctor:", error);
+  }
+ }
+}
+</script>
+
+<footer>
+ <p>Evelyn Ivonne Granados Aguirre</p>
+ <p>No. Control: 0551</p>
+ <p>4-I Programacion</p>
+ <p>Implementa base de datos no relacionales</p>
+</footer>
+
+</body>
+</html>

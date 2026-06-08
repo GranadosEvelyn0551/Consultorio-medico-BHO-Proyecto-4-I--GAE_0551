@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <title>Alta y Control de Pacientes - Consultorio BHO</title>
+ <meta charset="utf-8">
+
+<style>
+*{
+ box-sizing:border-box;
+}
+
+body{
+ font-family:Arial, Helvetica, sans-serif;
+ background-color:#eaf4f4;
+ margin:0;
+}
+
+header{
+ background-color:#5dade2;
+ padding:30px;
+ position:relative;
+ text-align:center;
+}
+
+.logo{
+ width:100px;
+ height:100px;
+ position:absolute;
+ left:30px;
+ top:15px;
+}
+
+h1{
+ color:white;
+}
+
+nav{
+ float:left;
+ width:15%;
+ background:#2874a6;
+ padding:20px;
+ min-height:100vh;
+}
+
+nav ul{
+ list-style-type:none;
+ padding:0;
+}
+
+nav ul li{
+ padding:10px;
+}
+
+nav ul li a{
+ color:white;
+ text-decoration:none;
+}
+
+nav ul li a:hover{
+ color:#aed6f1;
+}
+
+article{
+ float:left;
+ width:85%;
+ padding:30px;
+}
+
+.formulario{
+ background-color:white;
+ padding:30px;
+ border-radius:10px;
+ width:100%;
+ box-shadow:0 0 10px rgba(0,0,0,0.1);
+ margin-bottom:40px;
+}
+
+label{
+ display:block;
+ margin-top:15px;
+ font-weight:bold;
+ color:#2874a6;
+}
+
+input, textarea, select{
+ width:100%;
+ padding:10px;
+ margin-top:5px;
+ border:1px solid #ccc;
+ border-radius:5px;
+}
+
+textarea{
+ resize:vertical;
+ height:80px;
+}
+
+button[type="submit"]{
+ margin-top:20px;
+ background-color:#2874a6;
+ color:white;
+ border:none;
+ padding:12px;
+ width:100%;
+ border-radius:5px;
+ font-size:16px;
+ cursor:pointer;
+}
+
+button[type="submit"]:hover{
+ background-color:#1f618d;
+}
+
+.contenedor-tabla {
+ background-color: white;
+ padding: 20px;
+ border-radius: 10px;
+ width: 100%;
+ box-shadow: 0 0 10px rgba(0,0,0,0.1);
+ overflow-x: auto;
+}
+
+h2.titulo-tabla {
+ color: #2874a6;
+ margin-top: 0;
+ border-bottom: 2px solid #5dade2;
+ padding-bottom: 10px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ background-color:white;
+ margin-top: 15px;
+}
+
+th{
+ background-color:#2874a6;
+ color:white;
+ padding:10px;
+ font-size: 14px;
+}
+
+td{
+ border:1px solid #ccc;
+ padding:10px;
+ font-size: 13px;
+}
+
+tr:hover{
+ background-color:#d6eaf8;
+}
+
+.btn-eliminar {
+ background-color: #e74c3c;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 4px;
+ cursor: pointer;
+ font-weight: bold;
+ margin-bottom: 3px;
+ width: 100%;
+}
+
+.btn-eliminar:hover {
+ background-color: #c0392b;
+}
+
+.btn-editar {
+ background-color: #f39c12;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 4px;
+ cursor: pointer;
+ font-weight: bold;
+ margin-bottom: 3px;
+ width: 100%;
+}
+
+.btn-editar:hover {
+ background-color: #d35400;
+}
+
+.btn-guardar {
+ background-color: #2cc373;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 4px;
+ cursor: pointer;
+ font-weight: bold;
+ margin-bottom: 3px;
+ width: 100%;
+}
+
+.btn-guardar:hover {
+ background-color: #27ae60;
+}
+
+.input-edicion {
+ width: 100%;
+ padding: 4px;
+ font-size: 12px;
+ margin: 0;
+}
+
+footer{
+ background-color:#5dade2;
+ color:white;
+ text-align:center;
+ padding:15px;
+ clear:both;
+ margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+ <header>
+  <img src="BHO.png" class="logo">
+  <h1>Alta de Pacientes</h1>
+ </header>
+
+<section>
+ <nav>
+  <ul>
+   <li><a href="index.html">Inicio</a></li>
+  </ul>
+ </nav>
+
+<article>
+ <div class="formulario">
+  <form onsubmit="agregarPaciente(event)">
+
+  <label>Nombre completo:</label>
+  <input type="text" id="nombre" placeholder="Ej: Elena Rosales Ortiz" required>
+
+  <label>Edad:</label>
+  <input type="number" id="edad" placeholder="Ej: 28" required>
+
+  <label>Correo electronico:</label>
+  <input type="email" id="correo" placeholder="Ej: paciente@email.com" required>
+
+  <label>Telefono:</label>
+  <input type="tel" id="telefono" placeholder="Ej: (656) 123-4567" required>
+
+  <label>Tipo de sangre:</label>
+  <select id="tipo_sangre" required>
+   <option value="">Seleccione</option>
+   <option>O+</option>
+   <option>O-</option>
+   <option>A+</option>
+   <option>A-</option>
+   <option>B+</option>
+   <option>B-</option>
+   <option>AB+</option>
+   <option>AB-</option>
+  </select>
+
+  <label>Alergias:</label>
+  <textarea id="alergias" placeholder="Ej: Penicilina"></textarea>
+
+  <label>Enfermedades cronicas:</label>
+  <textarea id="enfermedades" placeholder="Ej: Diabetes Tipo 2"></textarea>
+
+  <label>Antecedentes medicos:</label>
+  <textarea id="antecedentes" placeholder="Ej: Cirugia de cadera"></textarea>
+
+  <label>Contacto de emergencia:</label>
+  <input type="text" id="contacto_emergencia" placeholder="Ej: Roberto Rosales" required>
+
+  <label>Telefono de emergencia:</label>
+  <input type="tel" id="telefono_emergencia" placeholder="Ej: (656) 987-6543" required>
+
+ <button type="submit"> Guardar Paciente </button>
+
+ </form>
+</div>
+
+<div class="contenedor-tabla">
+ <h2 class="titulo-tabla">Visualizacion y Control de Pacientes</h2>
+ <table>
+  <thead>
+   <tr>
+    <th>Nombre</th>
+    <th>Edad</th>
+    <th>Correo</th>
+    <th>Telefono</th>
+    <th>Tipo de sangre</th>
+    <th>Alergias</th>
+    <th>Enfermedades cronicas</th>
+    <th>Antecedentes medicos</th>
+    <th>Contacto de emergencia</th>
+    <th>Telefono de emergencia</th>
+    <th>Acciones</th>
+   </tr>
+  </thead>
+
+  <tbody id="nuevosPacientesTabla"></tbody>
+ </table>
+</div>
+</article>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", cargarPacientes);
+
+let listaPacientesGlobal = [];
+
+async function cargarPacientes() {
+ try {
+  const respuesta = await fetch('/pacientes');
+  const pacientes = await respuesta.json();
+  listaPacientesGlobal = pacientes; 
+  
+  const tablaNuevos = document.getElementById("nuevosPacientesTabla");
+  tablaNuevos.innerHTML = ""; 
+
+  if(pacientes.length === 0) {
+   tablaNuevos.innerHTML = `<tr><td colspan="11" style="text-align:center;">No hay pacientes registrados en MongoDB.</td></tr>`;
+   return;
+  }
+
+  pacientes.forEach(paciente => {
+   const fila = document.createElement("tr");
+   fila.id = `fila-${paciente._id}`;
+
+   fila.innerHTML = `
+    <td>${paciente.nombre}</td>
+    <td>${paciente.edad}</td>
+    <td>${paciente.correo}</td>
+    <td>${paciente.telefono}</td>
+    <td>${paciente.tipo_sangre}</td>
+    <td>${paciente.alergias || 'Ninguna'}</td>
+    <td>${paciente.enfermedades || 'Ninguna'}</td>
+    <td>${paciente.antecedentes || 'Ninguno'}</td>
+    <td>${paciente.contacto_emergencia}</td>
+    <td>${paciente.telefono_emergencia}</td>
+    <td>
+     <button class="btn-editar" onclick="activarEdicion('${paciente._id}')">Editar</button>
+     <button class="btn-eliminar" onclick="eliminarPaciente('${paciente._id}')">Eliminar</button>
+    </td>
+   </tr>`;
+   tablaNuevos.appendChild(fila);
+  });
+ } catch (error) {
+  console.error("Error al cargar pacientes:", error);
+ }
+}
+
+async function agregarPaciente(event){
+    event.preventDefault();
+    
+    const datosPaciente = {
+        nombre: document.getElementById("nombre").value,
+        edad: document.getElementById("edad").value,
+        correo: document.getElementById("correo").value,
+        telefono: document.getElementById("telefono").value,
+        tipo_sangre: document.getElementById("tipo_sangre").value,
+        alergias: document.getElementById("alergias").value || "Ninguna",
+        enfermedades: document.getElementById("enfermedades").value || "Ninguna",
+        antecedentes: document.getElementById("antecedentes").value || "Ninguno",
+        contacto_emergencia: document.getElementById("contacto_emergencia").value,
+        telefono_emergencia: document.getElementById("telefono_emergencia").value
+    };
+    
+    try {
+        const respuesta = await fetch('/pacientes', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datosPaciente)
+        });
+        
+        const resultado = await respuesta.json();
+        
+        if (respuesta.ok){
+            alert("Perfecto!, paciente guardado correctamente");
+            document.querySelector("form").reset(); 
+            cargarPacientes();
+        } else {
+            alert("Error al guardar en el servidor: " + resultado.error);
+        }
+    } catch (error) {
+        console.error("Error en la peticion:", error);
+        alert("No se pudo conectar con el servidor backend. Esta encendido?");
+    }
+}
+
+function activarEdicion(id) {
+ const paciente = listaPacientesGlobal.find(p => p._id === id);
+ const fila = document.getElementById(`fila-${id}`);
+
+ if (!paciente) return;
+
+ fila.innerHTML = `
+  <td><input type="text" class="input-edicion" id="edit-nombre-${id}" value="${paciente.nombre}"></td>
+  <td><input type="number" class="input-edicion" id="edit-edad-${id}" value="${paciente.edad}"></td>
+  <td><input type="email" class="input-edicion" id="edit-correo-${id}" value="${paciente.correo}"></td>
+  <td><input type="text" class="input-edicion" id="edit-telefono-${id}" value="${paciente.telefono}"></td>
+  <td>
+   <select class="input-edicion" id="edit-sangre-${id}">
+    <option ${paciente.tipo_sangre=='O+'?'selected':''}>O+</option>
+    <option ${paciente.tipo_sangre=='O-'?'selected':''}>O-</option>
+    <option ${paciente.tipo_sangre=='A+'?'selected':''}>A+</option>
+    <option ${paciente.tipo_sangre=='A-'?'selected':''}>A-</option>
+    <option ${paciente.tipo_sangre=='B+'?'selected':''}>B+</option>
+    <option ${paciente.tipo_sangre=='B-'?'selected':''}>B-</option>
+    <option ${paciente.tipo_sangre=='AB+'?'selected':''}>AB+</option>
+    <option ${paciente.tipo_sangre=='AB-'?'selected':''}>AB-</option>
+   </select>
+  </td>
+  <td><input type="text" class="input-edicion" id="edit-alergias-${id}" value="${paciente.alergias || ''}"></td>
+  <td><input type="text" class="input-edicion" id="edit-enfermedades-${id}" value="${paciente.enfermedades || ''}"></td>
+  <td><input type="text" class="input-edicion" id="edit-antecedentes-${id}" value="${paciente.antecedentes || ''}"></td>
+  <td><input type="text" class="input-edicion" id="edit-contacto-${id}" value="${paciente.contacto_emergencia}"></td>
+  <td><input type="text" class="input-edicion" id="edit-telurgencia-${id}" value="${paciente.telefono_emergencia}"></td>
+  <td>
+   <button class="btn-guardar" onclick="guardarCambiosPaciente('${id}')">Guardar</button>
+   <button class="btn-eliminar" onclick="cargarPacientes()">Cancelar</button>
+  </td>
+ `;
+}
+
+async function guardarCambiosPaciente(id) {
+ const datosActualizados = {
+  nombre: document.getElementById(`edit-nombre-${id}`).value,
+  edad: document.getElementById(`edit-edad-${id}`).value,
+  correo: document.getElementById(`edit-correo-${id}`).value,
+  telefono: document.getElementById(`edit-telefono-${id}`).value,
+  tipo_sangre: document.getElementById(`edit-sangre-${id}`).value,
+  alergias: document.getElementById(`edit-alergias-${id}`).value || "Ninguna",
+  enfermedades: document.getElementById(`edit-enfermedades-${id}`).value || "Ninguna",
+  antecedentes: document.getElementById(`edit-antecedentes-${id}`).value || "Ninguno",
+  contacto_emergencia: document.getElementById(`edit-contacto-${id}`).value,
+  telefono_emergencia: document.getElementById(`edit-telurgencia-${id}`).value
+ };
+
+ try {
+  const respuesta = await fetch(`/pacientes/${id}`, {
+   method: 'PUT',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify(datosActualizados)
+  });
+
+  const resultado = await respuesta.json();
+
+  if (respuesta.ok) {
+   alert(resultado.mensaje || "Paciente actualizado correctamente");
+   cargarPacientes(); 
+  } else {
+   alert("Error al actualizar: " + resultado.error);
+  }
+ } catch (error) {
+  console.error("Error al actualizar el paciente:", error);
+  alert("Hubo un fallo en la conexion con el servidor.");
+ }
+}
+
+async function eliminarPaciente(id) {
+ if (confirm("Esta seguro de que desea eliminar este paciente de MongoDB definitivamente?")) {
+  try {
+   const respuesta = await fetch(`/pacientes/${id}`, {
+    method: 'DELETE'
+   });
+   const resultado = await respuesta.json();
+
+   if (respuesta.ok) {
+    alert(resultado.mensaje || "Paciente eliminado correctamente");
+    cargarPacientes(); 
+   } else {
+    alert("Error al eliminar: " + resultado.error);
+   }
+  } catch (error) {
+   console.error("Error al eliminar paciente:", error);
+  }
+ }
+}
+</script>
+
+<footer>
+ <p>Evelyn Ivonne Granados Aguirre</p>
+ <p>No. Control: 0551</p>
+ <p>4-I Programacion</p>
+ <p>Implementa base de datos no relacionales</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+ <title>Alta y Control de Consultas - Consultorio BHO</title>
+ <meta charset="utf-8">
+
+<style>
+    
+*{
+ box-sizing:border-box;
+}
+
+body{
+ font-family:Arial, Helvetica, sans-serif;
+ background-color:#eaf4f4;
+ margin:0;
+}
+
+header{
+ background-color:#5dade2;
+ padding:30px;
+ position:relative;
+ text-align:center;
+}
+
+.logo{
+ width:100px;
+ height:100px;
+ position:absolute;
+ left:30px;
+ top:15px;
+}
+
+h1{
+ color:white;
+}
+
+nav{
+ float:left;
+ width:15%;
+ background:#2874a6;
+ padding:20px;
+ min-height:100vh;
+}
+
+nav ul{
+ list-style-type:none;
+ padding:0;
+}
+
+nav ul li{
+ padding:10px;
+}
+
+nav ul li a{
+ color:white;
+ text-decoration:none;
+}
+
+nav ul li a:hover{
+ color:#aed6f1;
+}
+
+article{
+ float:left;
+ width:85%;
+ padding:30px;
+}
+
+.formulario{
+ background-color:white;
+ padding:30px;
+ border-radius:10px;
+ width:100%;
+ box-shadow:0 0 10px rgba(0,0,0,0.1);
+ margin-bottom:40px;
+}
+
+label{
+ display:block;
+ margin-top:15px;
+ font-weight:bold;
+ color:#2874a6;
+}
+
+input, textarea, select{
+ width:100%;
+ padding:10px;
+ margin-top:5px;
+ border:1px solid #ccc;
+ border-radius:5px;
+}
+
+textarea{
+ resize:vertical;
+ height:80px;
+}
+
+button[type="submit"]{
+ margin-top:20px;
+ background-color:#2874a6;
+ color:white;
+ border:none;
+ padding:12px;
+ width:100%;
+ border-radius:5px;
+ font-size:16px;
+ cursor:pointer;
+}
+
+button[type="submit"]:hover{
+ background-color:#1f618d;
+}
+
+.contenedor-tabla {
+ background-color: white;
+ padding: 20px;
+ border-radius: 10px;
+ width: 100%;
+ box-shadow: 0 0 10px rgba(0,0,0,0.1);
+ overflow-x: auto;
+}
+
+h2.titulo-tabla {
+ color: #2874a6;
+ margin-top: 0;
+ border-bottom: 2px solid #5dade2;
+ padding-bottom: 10px;
+}
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ background-color:white;
+ margin-top: 15px;
+}
+
+th{
+ background-color:#2874a6;
+ color:white;
+ padding:10px;
+ font-size: 14px;
+}
+
+td{
+ border:1px solid #ccc;
+ padding:10px;
+ font-size: 13px;
+}
+
+tr:hover{
+ background-color:#d6eaf8;
+}
+
+.btn-eliminar {
+ background-color: #e74c3c;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 4px;
+ cursor: pointer;
+ font-weight: bold;
+ margin-bottom: 3px;
+ width: 100%;
+}
+
+.btn-eliminar:hover {
+ background-color: #c0392b;
+}
+
+.btn-editar {
+ background-color: #f39c12;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 4px;
+ cursor: pointer;
+ font-weight: bold;
+ margin-bottom: 3px;
+ width: 100%;
+}
+
+.btn-editar:hover {
+ background-color: #d35400;
+}
+
+.btn-guardar {
+ background-color: #2cc373;
+ color: white;
+ border: none;
+ padding: 5px 10px;
+ border-radius: 4px;
+ cursor: pointer;
+ font-weight: bold;
+ margin-bottom: 3px;
+ width: 100%;
+}
+
+.btn-guardar:hover {
+ background-color: #27ae60;
+}
+
+.input-edicion {
+ width: 100%;
+ padding: 4px;
+ font-size: 12px;
+ margin: 0;
+}
+
+footer{
+ background-color:#5dade2;
+ color:white;
+ text-align:center;
+ padding:15px;
+ clear:both;
+ margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+ <header>
+  <img src="BHO.png" class="logo">
+  <h1>Alta de Consultas</h1>
+ </header>
+
+<section>
+ <nav>
+  <ul>
+   <li><a href="index.html">Inicio</a></li>
+  </ul>
+ </nav>
+
+<article>
+ <div class="formulario">
+  <form onsubmit="agregarConsultas(event)">
+
+   <label>Fecha y hora:</label>
+   <input type="datetime-local" id="fecha_hora" required>
+
+   <label>Nombre del paciente:</label>
+   <input type="text" id="paciente" placeholder="Ej: Javier Corral Rios" required>
+
+   <label>Doctor:</label>
+   <input type="text" id="doctor" placeholder="Ej: Dr. Armando Casas" required>
+
+   <label>Motivo / Sintomas:</label>
+   <textarea id="sintomas" placeholder="Ej: Dolor de garganta, temperatura alta" required></textarea>
+
+   <label>Diagnostico:</label>
+   <input type="text" id="diagnostico" placeholder="Ej: Faringitis" required>
+
+   <label>Tratamiento:</label>
+   <textarea id="tratamiento" placeholder="Ej: Amoxicilina cada 8 horas" required></textarea>
+
+  <button type="submit"> Guardar Consulta </button>
+
+  </form>
+ </div>
+
+<div class="contenedor-tabla">
+ <h2 class="titulo-tabla">Visualizacion y Control de Consultas</h2>
+ <table>
+  <thead>
+   <tr>
+    <th>Fecha</th>
+    <th>Hora</th>
+    <th>Paciente</th>
+    <th>Doctor</th>
+    <th>Sintomas</th>
+    <th>Diagnostico</th>
+    <th>Tratamiento</th>
+    <th>Acciones</th>
+   </tr>
+  </thead>
+
+  <tbody id="nuevasConsultasTabla"></tbody>
+ </table>
+</div>
+</article>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", cargarConsultas);
+
+let listaConsultasGlobal = [];
+
+async function cargarConsultas() {
+ try {
+  const respuesta = await fetch('/consultas');
+  const consultas = await respuesta.json();
+  listaConsultasGlobal = consultas; 
+  
+  const tablaNuevos = document.getElementById("nuevasConsultasTabla");
+  tablaNuevos.innerHTML = ""; 
+
+  if(consultas.length === 0) {
+   tablaNuevos.innerHTML = `<tr><td colspan="8" style="text-align:center;">No hay consultas registradas en MongoDB.</td></tr>`;
+   return;
+  }
+
+  consultas.forEach(consulta => {
+   const fila = document.createElement("tr");
+   fila.id = `fila-${consulta._id}`;
+   
+   const fechaFormateada = consulta.fecha ? consulta.fecha.substring(0, 10) : "";
+
+   fila.innerHTML = `
+    <td>${fechaFormateada}</td>
+    <td>${consulta.hora}</td>
+    <td>${consulta.paciente}</td>
+    <td>${consulta.doctor}</td>
+    <td>${consulta.sintomas}</td>
+    <td>${consulta.diagnostico}</td>
+    <td>${consulta.tratamiento}</td>
+    <td>
+     <button class="btn-editar" onclick="activarEdicion('${consulta._id}')">Editar</button>
+     <button class="btn-eliminar" onclick="eliminarConsulta('${consulta._id}')">Eliminar</button>
+    </td>
+   </tr>`;
+   tablaNuevos.appendChild(fila);
+  });
+ } catch (error) {
+  console.error("Error al cargar consultas:", error);
+ }
+}
+
+async function agregarConsultas(event){
+    event.preventDefault();
+    
+    const datetimeVal = document.getElementById("fecha_hora").value; 
+    const fechaParte = datetimeVal.substring(0, 10);
+    const horaParte = datetimeVal.substring(11, 16);
+    
+    const datosConsultas = {
+        fecha: fechaParte,
+        hora: horaParte,
+        paciente: document.getElementById("paciente").value,
+        doctor: document.getElementById("doctor").value,
+        sintomas: document.getElementById("sintomas").value,
+        diagnostico: document.getElementById("diagnostico").value,
+        tratamiento: document.getElementById("tratamiento").value
+    };
+    
+    try {
+        const respuesta = await fetch('/consultas', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(datosConsultas)
+        });
+        
+        const resultado = await respuesta.json();
+        
+        if (respuesta.ok){
+            alert("Perfecto! Consulta guardada correctamente");
+            document.querySelector("form").reset(); 
+            cargarConsultas();
+        } else {
+            alert("Error al guardar en el servidor: " + resultado.error);
+        }
+    } catch (error) {
+        console.error("Error en la peticion:", error);
+        alert("No se pudo conectar con el servidor backend. Esta encendido?");
+    }
+}
+
+function activarEdicion(id) {
+ const consulta = listaConsultasGlobal.find(c => c._id === id);
+ const fila = document.getElementById(`fila-${id}`);
+
+ if (!consulta) return;
+ 
+ const fechaFormateada = consulta.fecha ? consulta.fecha.substring(0, 10) : "";
+
+ fila.innerHTML = `
+  <td><input type="date" class="input-edicion" id="edit-fecha-${id}" value="${fechaFormateada}"></td>
+  <td><input type="text" class="input-edicion" id="edit-hora-${id}" value="${consulta.hora}"></td>
+  <td><input type="text" class="input-edicion" id="edit-paciente-${id}" value="${consulta.paciente}"></td>
+  <td><input type="text" class="input-edicion" id="edit-doctor-${id}" value="${consulta.doctor}"></td>
+  <td><input type="text" class="input-edicion" id="edit-sintomas-${id}" value="${consulta.sintomas}"></td>
+  <td><input type="text" class="input-edicion" id="edit-diagnostico-${id}" value="${consulta.diagnostico}"></td>
+  <td><input type="text" class="input-edicion" id="edit-tratamiento-${id}" value="${consulta.tratamiento}"></td>
+  <td>
+   <button class="btn-guardar" onclick="guardarCambiosConsulta('${id}')">Guardar</button>
+   <button class="btn-eliminar" onclick="cargarConsultas()">Cancelar</button>
+  </td>
+ `;
+}
+
+async function guardarCambiosConsulta(id) {
+ const datosActualizados = {
+  fecha: document.getElementById(`edit-fecha-${id}`).value,
+  hora: document.getElementById(`edit-hora-${id}`).value,
+  paciente: document.getElementById(`edit-paciente-${id}`).value,
+  doctor: document.getElementById(`edit-doctor-${id}`).value,
+  sintomas: document.getElementById(`edit-sintomas-${id}`).value,
+  diagnostico: document.getElementById(`edit-diagnostico-${id}`).value,
+  tratamiento: document.getElementById(`edit-tratamiento-${id}`).value
+ };
+
+ try {
+  const respuesta = await fetch(`/consultas/${id}`, {
+   method: 'PUT',
+   headers: { 'Content-Type': 'application/json' },
+   body: JSON.stringify(datosActualizados)
+  });
+
+  const resultado = await respuesta.json();
+
+  if (respuesta.ok) {
+   alert(resultado.mensaje || "Consulta actualizada con exito");
+   cargarConsultas(); 
+  } else {
+   alert("Error al actualizar: " + resultado.error);
+  }
+ } catch (error) {
+  console.error("Error al actualizar la consulta:", error);
+  alert("Hubo un fallo en la conexion con el servidor.");
+ }
+}
+
+async function eliminarConsulta(id) {
+ if (confirm("Esta seguro de que desea eliminar esta consulta de MongoDB definitivamente?")) {
+  try {
+   const respuesta = await fetch(`/consultas/${id}`, {
+    method: 'DELETE'
+   });
+   const resultado = await respuesta.json();
+
+   if (respuesta.ok) {
+    alert(resultado.mensaje || "Consulta eliminada con exito");
+    cargarConsultas(); 
+   } else {
+    alert("Error al eliminar: " + resultado.error);
+   }
+  } catch (error) {
+   console.error("Error al eliminar consulta:", error);
+  }
+ }
+}
+</script>
+
+<footer>
+ <p>Evelyn Ivonne Granados Aguirre</p>
+ <p>No. Control: 0551</p>
+ <p>4-I Programacion</p>
+</footer>
+
+</body>
+</html>
